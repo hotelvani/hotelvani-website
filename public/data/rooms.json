@@ -1,0 +1,53 @@
+{
+  "note": "Rates are per night, including taxes. Extra bed available on request.",
+  "rooms": [
+    {
+      "name": "AC Suite",
+      "image": "/images/hotel-vani-suite-room.jpg",
+      "rate": null,
+      "summary": "Our most spacious room, with a separate sitting area — ideal for families and longer stays.",
+      "features": [
+        "Air-conditioned",
+        "Breakfast",
+        "Free Wi-Fi",
+        "TV",
+        "Coffee maker"
+      ]
+    },
+    {
+      "name": "AC Deluxe Room",
+      "image": "/images/deluxe-room.jpg",
+      "rate": null,
+      "summary": "A comfortable, well-appointed room for couples and business travellers.",
+      "features": [
+        "Air-conditioned",
+        "Breakfast",
+        "Free Wi-Fi",
+        "TV"
+      ]
+    },
+    {
+      "name": "AC Executive Room",
+      "image": "/images/executive-room.jpg",
+      "rate": null,
+      "summary": "Smart and practical — everything you need for a restful night.",
+      "features": [
+        "Air-conditioned",
+        "Breakfast",
+        "Free Wi-Fi",
+        "TV"
+      ]
+    },
+    {
+      "name": "Non-AC Double Room",
+      "image": "/images/non-ac-room.jpg",
+      "rate": null,
+      "summary": "A simple, clean and comfortable room at our best value.",
+      "features": [
+        "Breakfast",
+        "Free Wi-Fi",
+        "TV"
+      ]
+    }
+  ]
+}
