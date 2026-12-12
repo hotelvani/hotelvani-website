@@ -9,6 +9,9 @@ From the OLD website (cPanel > File Manager > public_html/images) — copy these
 NEW photos to add:
   hero.jpg            hotel front (landscape, ideally at dusk) — most important
   deluxe-room.jpg     executive-room.jpg     non-ac-room.jpg
-  bar.jpg             boardroom.jpg          conference-hall.jpg
+  bar.jpg  bar-2.jpg  boardroom.jpg  conference-hall.jpg
+
+LOGO: logo-vani.png is the current Hotel Vani logo (cleaned up). Replace it with a
+higher-quality PNG of the same name (transparent background) when available.
 
 Tips: landscape, at least 1600 px wide, under 400 KB each (compress at squoosh.app).

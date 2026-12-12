@@ -27,8 +27,8 @@ const SITE = {
   /* Picture slots: show a soft placeholder until real photos are added */
   document.querySelectorAll(".ph").forEach((box) => {
     const img = box.querySelector("img");
-    const fail = () => { box.classList.add("noimg"); if (img) img.remove(); };
-    if (!img) return box.classList.add("noimg");
+    const fail = () => { if (img) img.remove(); };
+    if (!img) return;
     if (img.complete && img.naturalWidth === 0) fail();
     img.addEventListener("error", fail);
   });
@@ -51,34 +51,61 @@ const SITE = {
     reveals.forEach((el) => el.classList.add("in"));
   }
 
+
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* Logo fallback */
+  document.querySelectorAll(".brand img").forEach((img) => {
+    const fail = () => img.closest(".brand").classList.add("noimg");
+    if (img.complete && img.naturalWidth === 0) fail();
+    img.addEventListener("error", fail);
+  });
+
+  const fmt = (n) => "₹" + Number(n).toLocaleString("en-IN");
 
   /* Rooms (data/rooms.json) */
   const roomsEl = document.getElementById("rooms-list");
-  if (roomsEl) {
+  const rateEls = document.querySelectorAll("[data-rate]");
+  if (roomsEl || rateEls.length) {
     fetch("/data/rooms.json").then((r) => r.json()).then((data) => {
+      rateEls.forEach((el) => {
+        const room = data.rooms.find((x) => x.id === el.dataset.rate);
+        el.textContent = room && room.rate ? "From " + fmt(room.rate) + " / night" : "Rates on request";
+      });
+      if (!roomsEl) return;
       roomsEl.innerHTML = data.rooms.map((room) => {
         const price = room.rate
-          ? '<p class="price">₹' + Number(room.rate).toLocaleString("en-IN") + ' <small>/ night</small></p>'
+          ? '<p class="price">' + fmt(room.rate) + ' <small>/ night</small></p>'
           : '<p class="price"><small>Rates on request</small></p>';
         const chips = (room.features || []).map((f) => '<span class="chip">' + esc(f) + "</span>").join("");
-        return '<article class="card reveal in">' +
+        return '<article class="room-card" id="' + esc(room.id) + '">' +
           '<div class="ph" data-label="' + esc(room.name) + ' photo"><img src="' + esc(room.image) + '" alt="' + esc(room.name) + ' at Hotel Vani" loading="lazy"></div>' +
-          '<div class="card-body"><h3>' + esc(room.name) + "</h3>" +
+          "<h3>" + esc(room.name) + "</h3>" +
           '<p class="muted">' + esc(room.summary) + "</p>" +
           '<div class="chips">' + chips + "</div>" + price +
-          '<a class="btn btn-line" data-room="' + esc(room.name) + '" href="#">Enquire on WhatsApp</a></div></article>';
+          '<a class="btn btn-dark" data-room="' + esc(room.name) + '" href="#">Check availability</a></article>';
       }).join("");
       roomsEl.querySelectorAll(".ph").forEach((box) => {
         const img = box.querySelector("img");
-        img.addEventListener("error", () => { box.classList.add("noimg"); img.remove(); });
+        img.addEventListener("error", () => img.remove());
       });
       roomsEl.querySelectorAll("[data-room]").forEach((a) => {
         a.href = waLink("Hello Hotel Vani, I would like to check availability for the " + a.dataset.room + ".");
         a.target = "_blank"; a.rel = "noopener";
       });
       if (data.note) { const n = document.getElementById("rooms-note"); if (n) n.textContent = data.note; }
-    }).catch(() => { roomsEl.innerHTML = '<p class="muted">Please call us for room details.</p>'; });
+    }).catch(() => { if (roomsEl) roomsEl.innerHTML = '<p class="muted">Please call us for room details.</p>'; });
+  }
+
+  /* Signature dishes on the home page */
+  const sig = document.getElementById("signature");
+  if (sig) {
+    fetch("/data/menu.json").then((r) => r.json()).then((data) => {
+      const items = [];
+      (data.categories || []).forEach((c) => (c.items || []).forEach((d) => { if (d.signature) items.push(d); }));
+      if (!items.length) { sig.innerHTML = '<div class="d"><span>Full menu coming soon</span><span></span></div>'; return; }
+      sig.innerHTML = items.slice(0, 4).map((d) => '<div class="d"><span>' + esc(d.name) + "</span><span>" + (d.price ? fmt(d.price) : "") + "</span></div>").join("");
+    }).catch(() => {});
   }
 
   /* Restaurant menu (data/menu.json) */
@@ -97,7 +124,7 @@ const SITE = {
         menuEl.innerHTML = cats[i].items.map((d) =>
           '<div class="dish"><div><h4><span class="veg' + (d.veg ? "" : " nv") + '" title="' + (d.veg ? "Vegetarian" : "Non-vegetarian") + '"></span>' + esc(d.name) + "</h4>" +
           (d.description ? "<p>" + esc(d.description) + "</p>" : "") + "</div>" +
-          (d.price ? '<span class="dp">₹' + esc(d.price) + "</span>" : "") + "</div>").join("");
+          (d.price ? '<span class="dp">' + fmt(d.price) + "</span>" : "") + "</div>").join("");
       };
       tabs.innerHTML = cats.map((c, i) => '<button class="tab" role="tab" aria-selected="false" data-i="' + i + '">' + esc(c.name) + "</button>").join("");
       tabs.addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) render(Number(b.dataset.i)); });
