@@ -181,5 +181,27 @@ const SITE = {
     });
   }
 
+
+  /* Booking bar: sends the dates to the front desk on WhatsApp */
+  const booking = document.getElementById("booking");
+  if (booking) {
+    const today = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+    const ci = booking.querySelector("[name=checkin]"), co = booking.querySelector("[name=checkout]");
+    if (ci && !ci.value) { ci.min = iso(today); }
+    if (co && !co.value) { co.min = iso(today); }
+    if (ci && co) ci.addEventListener("change", () => { co.min = ci.value; if (co.value && co.value <= ci.value) co.value = ""; });
+    booking.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(booking);
+      const nice = (v) => v ? new Date(v + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "not decided";
+      const msg = ["Hello Hotel Vani, I would like to check room availability.",
+        "Check-in: " + nice(f.get("checkin")),
+        "Check-out: " + nice(f.get("checkout")),
+        "Guests: " + f.get("guests"),
+        "Room: " + f.get("room")].join("\n");
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+  }
+
   const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 })();

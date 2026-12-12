@@ -1,17 +1,31 @@
-Put photos in this folder using these exact file names. Any missing photo shows a soft placeholder.
+Photos for the website. Use these exact file names. A missing photo shows a soft placeholder.
 
-From the OLD website (cPanel > File Manager > public_html/images) — copy these across as they are:
-  room-5.jpg, hotel-vani-suite-room.jpg, hotel-vani-reataurant.jpg,
-  gallery-1.jpg ... gallery-8.jpg,
-  banquet-hall-at-changanacherry1.jpg ... 4.jpg,
-  catering-at-changanacherry1.jpg ... 4.jpg
+LOGO
+  logo-vani.png                 Hotel Vani logo (transparent background PNG)
 
-NEW photos to add:
-  hero.jpg            hotel front (landscape, ideally at dusk) — most important
-  deluxe-room.jpg     executive-room.jpg     non-ac-room.jpg
-  bar.jpg  bar-2.jpg  boardroom.jpg  conference-hall.jpg
+HOME PAGE
+  hero.jpg                      Hotel front at dusk, lights on (landscape) — most important photo
 
-LOGO: logo-vani.png is the current Hotel Vani logo (cleaned up). Replace it with a
-higher-quality PNG of the same name (transparent background) when available.
+ROOMS
+  rooms-banner.jpg              Wide room shot for the Rooms page banner (landscape)
+  hotel-vani-suite-room.jpg     AC Suite (old site file name)
+  deluxe-room.jpg               AC Deluxe
+  executive-room.jpg            AC Executive
+  non-ac-room.jpg               Non-AC Double
 
-Tips: landscape, at least 1600 px wide, under 400 KB each (compress at squoosh.app).
+DINING & BAR
+  hotel-vani-reataurant.jpg     Restaurant dining room (old site file name, spelling kept)
+  restaurant-2.jpg              Food on the table, close-up (portrait)
+  bar.jpg                       Bar interior, wide (landscape)
+  bar-2.jpg                     Bar seating detail (portrait) — no bottles or brand labels
+
+EVENTS
+  banquet-hall-at-changanacherry1.jpg ... 4.jpg   Banquet hall (old site file names)
+  boardroom.jpg                 Boardroom set for a meeting
+  conference-hall.jpg           Mini conference hall set up
+  catering-at-changanacherry1.jpg ... 4.jpg       Catering (old site file names)
+
+GALLERY
+  gallery-1.jpg ... gallery-8.jpg                 Mixed highlights (old site file names)
+
+Tips: at least 1600 px wide (hero: 2400 px), under 400 KB each (compress at squoosh.app).
