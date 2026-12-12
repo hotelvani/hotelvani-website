@@ -1,4 +1,4 @@
-# Hotel Vani website
+# Hotel Vani website Contnent
 
 Static website for **hotelvani.in**, served by Cloudflare Workers from the `public/` folder.
 
