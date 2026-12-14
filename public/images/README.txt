@@ -1,7 +1,8 @@
 Photos for the website. Use these exact file names. A missing photo shows a soft placeholder.
 
 LOGO
-  logo-vani.png                 Hotel Vani logo (transparent background PNG)
+  logo-vani.svg                 Hotel Vani logo (sharp vector, used on the site)
+  logo-vani.png                 Same logo as PNG (for Google, social media)
 
 HOME PAGE
   hero.jpg                      Hotel front at dusk, lights on (landscape) — most important photo
