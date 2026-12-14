@@ -1,0 +1,28 @@
+{
+  "categories": [
+    {
+      "name": "Breakfast",
+      "items": []
+    },
+    {
+      "name": "Starters",
+      "items": []
+    },
+    {
+      "name": "Kerala specials",
+      "items": []
+    },
+    {
+      "name": "Main course",
+      "items": []
+    },
+    {
+      "name": "Rice & breads",
+      "items": []
+    },
+    {
+      "name": "Desserts & drinks",
+      "items": []
+    }
+  ]
+}
